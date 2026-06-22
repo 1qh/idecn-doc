@@ -24,6 +24,7 @@ Owns idecn's opt-in editable mode + the generic `inputMethod` hook that lets a c
 - Couple a consumer to `EDITOR_OPTIONS.readOnly`. Cost: the default must stay read-only for existing viewers.
 
 ## Pitfall
+- A file/folder context menu omits the leading separator before `contextActions` when nothing precedes them — a consumer passing only `contextActions` with `copyPath: false` (and no mutable rename/delete or download) gets a clean menu, no redundant top separator.
 - A consumed `Workspace` fills its flex container, not a bare height — wrap it in `flex h-<full> flex-col` with `className='flex-1'`, never a lone `h-dvh` on the `Workspace`.
 - `prune-versions` keeps a single published idecn version; consumers must track `"latest"`, never a frozen pin, or the next idecn release breaks their install.
 
