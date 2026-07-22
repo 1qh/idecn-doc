@@ -20,8 +20,8 @@ Owns idecn's opt-in editable mode + the generic `inputMethod` hook that lets a c
 - Retry `openVirtual` across a few animation frames until `hasPanel(__virtual:<id>)`. Why: a just-added file registers in idecn one tick after the consumer's `setState`, so the first call can no-op.
 
 ## NEVER
-- Bake a product domain (a specific language or IME) into idecn. Cost: the `inputMethod` hook is generic; the engine is the consumer's to inject — substrate stays domain-free.
-- Couple a consumer to `EDITOR_OPTIONS.readOnly`. Cost: the default must stay read-only for existing viewers.
+- Never bake a product domain (a specific language or IME) into idecn. Cost: the `inputMethod` hook is generic; the engine is the consumer's to inject — substrate stays domain-free.
+- Never couple a consumer to `EDITOR_OPTIONS.readOnly`. Cost: the default must stay read-only for existing viewers.
 
 ## Pitfall
 - A file/folder context menu omits the leading separator before `contextActions` when nothing precedes them — a consumer passing only `contextActions` with `copyPath: false` (and no mutable rename/delete or download) gets a clean menu, no redundant top separator.
